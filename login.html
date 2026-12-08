@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>访问验证 · 采购线时间轴 · CHQ</title>
-<meta name="author" content="chenhongqiang, CHQ Company">
+<meta name="author" content="CHQ Company">
 <link rel="stylesheet" href="assets/css/style.css">
 <style>
   body{display:flex;align-items:center;justify-content:center;min-height:100vh}
@@ -43,11 +43,11 @@
     <div class="sub">脱敏能力复盘示意，仅向受邀方开放，请凭口令进入</div>
 
     <label for="user">用户名 / USERNAME</label>
-    <div class="fld"><input id="user" type="text" value="chenhongqiang" spellcheck="false"></div>
+    <div class="fld"><input id="user" type="text" value="" spellcheck="false"></div>
 
     <label for="pwd">口令 / PASSPHRASE</label>
     <div class="fld">
-      <input id="pwd" type="password" value="123456" spellcheck="false">
+      <input id="pwd" type="password" value="" spellcheck="false">
       <span class="eye" id="eye">显示</span>
     </div>
 
@@ -61,7 +61,7 @@
 <script>
 (function(){
   var KEY = "chq_timeline_pub_ok";
-  var U = "chenhongqiang", P = "123456", P2 = "chenhongqiang666888";
+  var U = "chq", P = "123456";
   function norm(s){ return String(s||"").replace(/\s+/g,"").toLowerCase(); }
   var msg = document.getElementById("msg"), card = document.getElementById("card");
   function fail(t){ msg.textContent=t; msg.classList.add("on"); card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake"); }
@@ -71,7 +71,7 @@
     var u = norm(document.getElementById("user").value);
     var p = norm(document.getElementById("pwd").value);
     if(!u||!p){ fail("请填写用户名与口令"); return; }
-    if(u!==U || (p!==P && p!==P2)){ fail("用户名或口令不正确"); return; }
+    if(u!==U || p!==P){ fail("用户名或口令不正确"); return; }
     msg.textContent=""; msg.classList.remove("on");
     try{ sessionStorage.setItem(KEY,"1"); localStorage.setItem(KEY,"1"); }catch(err){}
     location.replace("index.html");

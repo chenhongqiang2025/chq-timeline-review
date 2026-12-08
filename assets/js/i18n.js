@@ -31,7 +31,7 @@ window.I18N = {
       errEmpty: "请填写用户名与口令",
       errBad: "用户名或口令不正确",
       show: "显示", hide: "隐藏",
-      foot: "© 2026 CHQ Company · Author chenhongqiang · All rights reserved"
+      foot: "© 2026 CHQ Company · All rights reserved"
     }
   },
   en: {
@@ -65,7 +65,7 @@ window.I18N = {
       errEmpty: "Please fill in username and passphrase",
       errBad: "Incorrect username or passphrase",
       show: "Show", hide: "Hide",
-      foot: "© 2026 CHQ Company · Author chenhongqiang · All rights reserved"
+      foot: "© 2026 CHQ Company · All rights reserved"
     }
   }
 };

@@ -7,7 +7,7 @@ window.TIMELINE = {
   meta: {
     clientAlias: { zh: "某饮料头部企业", en: "A leading beverage company" },
     generated: "2026-12-08",
-    owner: "chenhongqiang",
+    owner: "CHQ",
     note: { zh: "本时间轴为能力沉淀与方法复盘的脱敏示意，不代表客户官方立场；部分早期节点依据事后转写整理，时间与归属待回听核验。",
             en: "Desensitized capability and method review; not the client's official position. Some early nodes are reconstructed from later transcripts; time and attribution pending verification." }
   },
