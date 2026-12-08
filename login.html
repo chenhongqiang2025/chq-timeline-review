@@ -61,7 +61,7 @@
 <script>
 (function(){
   var KEY = "chq_timeline_pub_ok";
-  var U = "chq", P = "123456";
+  var U = "chq", P = "CHQ123456";
   function norm(s){ return String(s||"").replace(/\s+/g,"").toLowerCase(); }
   var msg = document.getElementById("msg"), card = document.getElementById("card");
   function fail(t){ msg.textContent=t; msg.classList.add("on"); card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake"); }
