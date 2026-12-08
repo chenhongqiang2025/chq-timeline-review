@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>访问验证 · 采购线时间轴 · CHQ</title>
+<meta name="author" content="chenhongqiang, CHQ Company">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+  body{display:flex;align-items:center;justify-content:center;min-height:100vh}
+  .login-wrap{position:relative;z-index:2;width:100%;max-width:430px;padding:0 22px}
+  .login-card{background:var(--card);border:1px solid var(--line-soft);border-radius:22px;
+    box-shadow:var(--shadow);padding:38px 32px 28px;position:relative;overflow:hidden}
+  .login-card::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;
+    background:linear-gradient(90deg,transparent,var(--blue),var(--gold),transparent)}
+  .login-card .mark{font-size:11px;letter-spacing:.24em;color:var(--blue);font-weight:700;text-transform:uppercase}
+  .login-card h1{font-size:25px;font-weight:800;margin:14px 0 8px;line-height:1.3}
+  .login-card .sub{color:var(--sub);font-size:13px;margin-bottom:22px}
+  .login-card label{display:block;font-size:11px;letter-spacing:.16em;color:var(--sub);margin-bottom:7px}
+  .fld{position:relative;margin-bottom:18px}
+  .fld input{width:100%;height:46px;padding:0 14px;font-size:14.5px;color:var(--ink);
+    background:var(--card-2);border:1px solid var(--line);border-radius:12px;outline:none;font-family:inherit}
+  .fld input:focus{border-color:var(--blue);box-shadow:0 0 0 3px var(--ring)}
+  .eye{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:11px;color:var(--sub);
+    cursor:pointer;user-select:none;padding:6px 4px}
+  .btn{width:100%;height:47px;border:1px solid var(--blue);background:linear-gradient(180deg,var(--blue),var(--blue-2));
+    color:#fff;font-size:14px;letter-spacing:.18em;border-radius:12px;cursor:pointer;font-family:inherit}
+  .btn:active{transform:translateY(1px)}
+  .msg{min-height:18px;margin-top:13px;font-size:12px;color:var(--red);opacity:0;transition:opacity .2s}
+  .msg.on{opacity:1}
+  .shake{animation:shk .34s cubic-bezier(.36,.07,.19,.97)}
+  @keyframes shk{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(3px)}30%,50%,70%{transform:translateX(-5px)}40%,60%{transform:translateX(5px)}}
+  .foot{margin-top:24px;padding-top:16px;border-top:1px solid var(--line-soft);font-size:11px;color:var(--faint);line-height:1.8}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+
+<div class="login-wrap">
+  <form class="login-card" id="card" autocomplete="off">
+    <div class="mark">CHQ ｜ 受邀访问</div>
+    <h1>采购线沟通复盘 · 时间轴</h1>
+    <div class="sub">脱敏能力复盘示意，仅向受邀方开放，请凭口令进入</div>
+
+    <label for="user">用户名 / USERNAME</label>
+    <div class="fld"><input id="user" type="text" value="chenhongqiang" spellcheck="false"></div>
+
+    <label for="pwd">口令 / PASSPHRASE</label>
+    <div class="fld">
+      <input id="pwd" type="password" value="123456" spellcheck="false">
+      <span class="eye" id="eye">显示</span>
+    </div>
+
+    <button class="btn" type="submit">进　入</button>
+    <div class="msg" id="msg"></div>
+
+    <div class="foot">© 2026 CHQ Company · All rights reserved<br>脱敏能力复盘，未经书面许可，不得复制、转发或对外引用</div>
+  </form>
+</div>
+
+<script>
+(function(){
+  var KEY = "chq_timeline_pub_ok";
+  var U = "chenhongqiang", P = "123456", P2 = "chenhongqiang666888";
+  function norm(s){ return String(s||"").replace(/\s+/g,"").toLowerCase(); }
+  var msg = document.getElementById("msg"), card = document.getElementById("card");
+  function fail(t){ msg.textContent=t; msg.classList.add("on"); card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake"); }
+
+  document.getElementById("card").addEventListener("submit", function(e){
+    e.preventDefault();
+    var u = norm(document.getElementById("user").value);
+    var p = norm(document.getElementById("pwd").value);
+    if(!u||!p){ fail("请填写用户名与口令"); return; }
+    if(u!==U || (p!==P && p!==P2)){ fail("用户名或口令不正确"); return; }
+    msg.textContent=""; msg.classList.remove("on");
+    try{ sessionStorage.setItem(KEY,"1"); localStorage.setItem(KEY,"1"); }catch(err){}
+    location.replace("index.html");
+  });
+  document.getElementById("eye").addEventListener("click", function(){
+    var i=document.getElementById("pwd"), show=i.type==="password";
+    i.type=show?"text":"password"; this.textContent=show?"隐藏":"显示";
+  });
+
+  // 背景粒子（与主页同一套）
+  var cv=document.getElementById("stars"), ctx=cv.getContext("2d"), W,H,pts=[];
+  function resize(){ W=cv.width=innerWidth; H=cv.height=innerHeight;
+    var n=Math.min(70,Math.floor(W*H/22000)); pts=[];
+    for(var i=0;i<n;i++) pts.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.6,
+      vx:(Math.random()-.5)*.18,vy:(Math.random()-.5)*.18,c:Math.random()>.5?"147,168,214":"217,176,92",a:Math.random()*.5+.25}); }
+  resize(); addEventListener("resize",resize);
+  (function draw(){ ctx.clearRect(0,0,W,H);
+    for(var i=0;i<pts.length;i++){var p=pts[i];p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fillStyle="rgba("+p.c+","+p.a+")";ctx.fill();}
+    requestAnimationFrame(draw); })();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>采购线沟通复盘 · 时间轴 · CHQ</title>
+<meta name="author" content="chenhongqiang, CHQ Company">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<canvas id="stars"></canvas>
+
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="brand">
+      <span class="kicker" data-i18n="kicker">PROCUREMENT LINE · TIMELINE REVIEW</span>
+      <span class="name" data-i18n="title">采购线沟通复盘 · 时间轴</span>
+    </div>
+    <div class="spacer"></div>
+    <div class="clock-digital">
+      <span class="time" id="digitalTime">--:--:--</span>
+      <span class="date" id="digitalDate">----</span>
+    </div>
+    <div class="controls">
+      <button class="ctl" id="langBtn" type="button">EN</button>
+      <button class="ctl" id="themeBtn" type="button">暗色</button>
+    </div>
+  </div>
+
+  <header class="hero">
+    <svg class="clock" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+      <circle cx="100" cy="100" r="88" stroke="#c7d2fe" stroke-width="2"/>
+      <circle cx="100" cy="100" r="70" stroke="#d9a441" stroke-width="1" opacity=".6"/>
+      <g stroke="#93a8d6" stroke-width="2">
+        <line x1="100" y1="18" x2="100" y2="30"/><line x1="100" y1="170" x2="100" y2="182"/>
+        <line x1="18" y1="100" x2="30" y2="100"/><line x1="170" y1="100" x2="182" y2="100"/>
+      </g>
+      <g id="handH" class="hand"><line x1="100" y1="100" x2="100" y2="56" stroke="#1652F0" stroke-width="3.5" stroke-linecap="round"/></g>
+      <g id="handM" class="hand"><line x1="100" y1="100" x2="132" y2="100" stroke="#d9a441" stroke-width="2.5" stroke-linecap="round"/></g>
+      <circle cx="100" cy="100" r="4" fill="#101820"/>
+    </svg>
+    <div class="kicker" data-i18n="kicker">PROCUREMENT LINE · TIMELINE REVIEW</div>
+    <h1 data-i18n="title">采购线沟通复盘 · 时间轴 <span class="badge-draft" data-i18n="badge">内部底稿 · 含分级 · 不对外</span></h1>
+    <p data-i18n="subtitle">纵向事件时间轴：每条节点挂时间锚、要点、证据文件名与分级；事实区与研判区物理隔离，可向下无限追加。</p>
+  </header>
+
+  <div class="legend">
+    <div class="item"><span class="dot" style="background:var(--green)"></span><span data-i18n="legend.fact">已实证</span></div>
+    <div class="item"><span class="dot" style="background:var(--amber)"></span><span data-i18n="legend.pending">待核</span></div>
+    <div class="item"><span class="dot" style="background:var(--blue)"></span><span data-i18n="legend.analysis">我方研判</span></div>
+    <div class="item"><span class="dot" style="background:var(--gray)"></span><span data-i18n="legend.missing">资料待补</span></div>
+    <div class="item"><span class="dot" style="background:var(--red)"></span><span data-i18n="legend.risk">风险信号</span></div>
+  </div>
+
+  <main class="timeline" id="timeline"></main>
+
+  <section class="judge">
+    <h2 data-i18n="judge.title">两个待分析疑问</h2>
+    <div class="sub" data-i18n="judge.sub">C 级我方研判，只列证据两侧与问句，不写成客户既定意图；每条挂来源与分级。</div>
+    <div id="judgeBody"></div>
+  </section>
+
+  <div class="tail"><span class="ring"></span><span data-i18n="tail">后续节点按同一结构向下追加 · 时间轴可无限迭代</span></div>
+</div>
+
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

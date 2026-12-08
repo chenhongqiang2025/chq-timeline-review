@@ -1,0 +1,21 @@
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+
+# 临时预览截图（工程无静态位图，粒子为 canvas 生成）
+*.png
+shot_*.png
+s1280.png
+s768.png
+s_full.png
+
+# 运行时 / 密钥（本工程纯静态，预留）
+.env
+*.key
+*.pem
